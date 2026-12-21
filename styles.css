@@ -1,0 +1,58 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+.layout {
+  display: flex;
+  align-items: flex-start;
+}
+
+nav {
+  width: 240px;
+  flex-shrink: 0;
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+  padding: 16px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  gap: 16px;
+}
+
+header > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+header form {
+  display: flex;
+  align-items: center;
+}
+
+header input[type="search"] {
+  width: 360px;
+  padding: 8px 14px;
+  border-radius: 20px 0 0 20px;
+}
+
+header form button[type="submit"] {
+  padding: 8px 16px;
+  border: 1px solid #ccc;
+  border-left: 0;
+  border-radius: 0 20px 20px 0;
+  cursor: pointer;
+}
