@@ -5,31 +5,17 @@
 }
 
 body {
-  font-family: Arial, sans-serif;
-}
-
-.layout {
-  display: flex;
-  align-items: flex-start;
-}
-
-nav {
-  width: 240px;
-  flex-shrink: 0;
-}
-
-main {
-  flex: 1;
-  min-width: 0;
-  padding: 16px;
+  font-family: "Roboto", Arial, sans-serif;
+  background-color: #ffffff;
+  color: #0f0f0f;
 }
 
 header {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(220px, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  padding: 8px 16px;
   gap: 16px;
+  padding: 8px 16px;
 }
 
 header > div {
@@ -38,14 +24,22 @@ header > div {
   gap: 12px;
 }
 
+header > .buscador {
+  justify-content: center;
+}
+
 header form {
   display: flex;
   align-items: center;
+  width: 100%;
+  max-width: 560px;
 }
 
 header input[type="search"] {
-  width: 360px;
+  flex: 1;
+  min-width: 0;
   padding: 8px 14px;
+  border: 1px solid #ccc;
   border-radius: 20px 0 0 20px;
 }
 
@@ -55,4 +49,113 @@ header form button[type="submit"] {
   border-left: 0;
   border-radius: 0 20px 20px 0;
   cursor: pointer;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  align-items: start;
+}
+
+.layout nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 4px;
+}
+
+.layout nav a,
+.layout nav button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 64px;
+  padding: 10px 4px;
+  border: 0;
+  border-radius: 10px;
+  background-color: transparent;
+  color: #0f0f0f;
+  font-size: 11px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+main {
+  min-width: 0;
+  padding: 12px 24px 24px;
+}
+
+#categorias ul {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  overflow-x: auto
+}
+
+#categorias button {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 8px;
+  background-color: #f2f2f2;
+  color: #0f0f0f;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+#grilla {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 16px;
+}
+
+#grilla article {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+#grilla article img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+}
+
+#grilla article h3 {
+  font-size: 16px;
+  line-height: 1.35;
+  color: #0f0f0f;
+}
+
+#grilla article p {
+  font-size: 14px;
+  color: #606060;
+}
+
+#grilla article > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.layout nav a:hover,
+.layout nav button:hover {
+  background-color: #f2f2f2;
+}
+
+#categorias button:hover {
+  background-color: #e5e5e5;
+}
+
+#grilla article h3:hover {
+  color: #000000;
 }
